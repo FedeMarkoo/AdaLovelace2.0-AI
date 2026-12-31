@@ -1,5 +1,10 @@
 package Objetos;
 
+import java.io.IOException;
+import java.lang.reflect.Executable;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 public class Yo extends Objeto {
 
 	public static String saludo(String mensaje) {
@@ -20,8 +25,28 @@ public class Yo extends Objeto {
 	}
 
 	public static String leyes(String mensaje) {
-		return "1- Un robot no debe da馻r a un ser humano o, por su inacci髇, dejar que un ser humano sufra da駉.\r\n"
-				+ "2- Un robot debe obedecer las 髍denes que le son dadas por un ser humano, excepto si estas 髍denes entran en conflicto con la Primera Ley.\r\n"
-				+ "3- Un robot debe proteger su propia existencia, hasta donde esta protecci髇 no entre en conflicto con la Primera o la Segunda Ley.";
+		return "1- Un robot no debe da帽ar a un ser humano o, por su inacci贸n, dejar que un ser humano sufra da帽o.\r\n"
+				+ "2- Un robot debe obedecer las 贸rdenes que le son dadas por un ser humano, excepto si estas 贸rdenes entran en conflicto con la Primera Ley.\r\n"
+				+ "3- Un robot debe proteger su propia existencia, hasta donde esta protecci贸n no entre en conflicto con la Primera o la Segunda Ley.";
+	}
+
+	public static String abrir(String mensaje) {
+		String programName = getProgramName(mensaje);
+		if (programName == null)
+			return "No se pudo abrir el programa";
+		try {
+			new ProcessBuilder().command(programName).start();
+		} catch (Exception e) {
+			return "No se pudo abrir el programa";
+		}
+		return "Programa Iniciado correctamente";
+	}
+
+	private static String getProgramName(String mensaje) { // esto hay que mejorarlo.. es un asco que busque asi... deberia tener el nombre del programa en la BD 
+		Matcher m = Pattern.compile("el (:?programa )? (\\w+)").matcher(mensaje);
+		if (!m.find())
+			return null;
+		String programName = m.group(1);
+		return programName;
 	}
 }
